@@ -1,0 +1,16 @@
+meta {
+  name: Listar produtos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/products
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
