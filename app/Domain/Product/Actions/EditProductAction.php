@@ -2,8 +2,8 @@
 
 namespace App\Domain\Product\Actions;
 
-use App\Domain\Product\Models\Product;
-use App\Domain\Product\Repositories\EditProductRepository;
+use App\Domain\Product\Repositories\Commands\UpdateProductCommand;
+use App\Domain\Product\Repositories\Queries\FindProductQuery;
 use App\Domain\Product\Requests\EditProductRequest;
 use App\Support\Traits\HasApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -13,7 +13,8 @@ class EditProductAction
     use HasApiResponse;
 
     public function __construct(
-        protected EditProductRepository $repository
+        protected FindProductQuery $findProductQuery,
+        protected UpdateProductCommand $updateProductCommand
     ) {}
 
     /**
@@ -22,17 +23,13 @@ class EditProductAction
     public function __invoke($id, EditProductRequest $request): JsonResponse
     {
         try {
-            $product = Product::find($id);
+            $product = $this->findProductQuery->handle($id);
 
-            if (! $product) {
-                return $this->errorResponse('Produto não encontrado', 404);
-            }
-
-            $updatedProduct = $this->repository->handle($product, $request->validated());
+            $updatedProduct = $this->updateProductCommand->handle($product, $request->validated());
 
             return $this->successResponse($updatedProduct, 'Produto atualizado com sucesso');
         } catch (\Throwable $th) {
-            return $this->errorResponse('Erro ao atualizar produto: '.$th->getMessage());
+            return $this->errorResponse('Erro ao atualizar produto: ' . $th->getMessage(), $th->getCode() ?: 400);
         }
     }
 }

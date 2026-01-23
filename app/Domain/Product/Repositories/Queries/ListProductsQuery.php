@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Domain\Product\Repositories;
+namespace App\Domain\Product\Repositories\Queries;
 
 use App\Domain\Product\Models\Product;
 use Illuminate\Pagination\LengthAwarePaginator;
 
-class ListProductsRepository
+class ListProductsQuery
 {
     public function __construct(protected Product $model) {}
 

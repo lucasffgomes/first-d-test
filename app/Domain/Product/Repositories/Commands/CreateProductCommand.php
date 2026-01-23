@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Domain\Product\Repositories;
+namespace App\Domain\Product\Repositories\Commands;
 
 use App\Domain\Product\Models\Product;
 
-class CreateProductRepository
+class CreateProductCommand
 {
     public function __construct(protected Product $model) {}
 
