@@ -21,7 +21,7 @@ Route::prefix('auth')->group(function () {
 });
 
 // Products routes
-Route::prefix('products')->group(function () {
+Route::prefix('products')->middleware('auth:api')->group(function () {
     Route::post('/', CreateProductAction::class);
     Route::get('/', ListProductsAction::class);
     Route::patch('/{id}', EditProductAction::class);

@@ -7,7 +7,11 @@ meta {
 patch {
   url: {{base_url}}/api/products/4
   body: json
-  auth: inherit
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
