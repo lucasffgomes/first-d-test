@@ -1,0 +1,22 @@
+meta {
+  name: Editar produto
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/api/products/4
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "stock": 10
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
