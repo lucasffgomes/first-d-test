@@ -4,6 +4,7 @@ use App\Domain\Auth\Actions\LoginAction;
 use App\Domain\Auth\Actions\LogoutAction;
 use App\Domain\Auth\Actions\MeAction;
 use App\Domain\Product\Actions\CreateProductAction;
+use App\Domain\Product\Actions\DeleteProductAction;
 use App\Domain\Product\Actions\ListProductsAction;
 use App\Domain\User\Actions\RegisterUserAction;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,7 @@ Route::prefix('auth')->group(function () {
 Route::prefix('products')->group(function () {
     Route::post('/', CreateProductAction::class);
     Route::get('/', ListProductsAction::class);
+    Route::delete('/{product}', DeleteProductAction::class);
 });
 
 // User routes
