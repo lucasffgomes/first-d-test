@@ -66,4 +66,10 @@ docker-compose exec app php artisan test
 
 ## Documentação da API
 
-A coleção de requisições para testar a API (Bruno/Postman) pode ser encontrada na pasta `docs/bruno-api-collection`.
+A coleção de requisições para testar a API (Bruno/Postman) pode ser encontrada na pasta [`docs/bruno-api-collection`](docs/bruno-api-collection).
+
+Para utilizar:
+
+1. Baixe e instale o [Bruno](https://www.usebruno.com/).
+2. Abra o Bruno e clique em "Open Collection".
+3. Selecione a pasta `docs/bruno-api-collection` deste projeto.
