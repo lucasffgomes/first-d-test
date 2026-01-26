@@ -54,9 +54,22 @@ Aplicação web para o gerenciamento de produtos, desenvolvida em Laravel e Dock
 
 ## Como executar os testes
 
-```bash
 docker-compose exec app php artisan test
-```
+
+````
+
+O projeto possui dois tipos de testes:
+- **Unitários** (`tests/Unit`): Testam a lógica de domínio de forma isolada (Actions e Classes), utilizando Mocks para simular dependências.
+- **Integração (Feature)** (`tests/Feature`): Testam os Endpoints da API, simulando requisições HTTP reais e interação com o banco de dados (login, criação de produtos, etc).
+
+Para rodar apenas um tipo:
+```bash
+# Apenas Unitários
+docker-compose exec app php artisan test --testsuite=Unit
+
+# Apenas Integração
+docker-compose exec app php artisan test --testsuite=Feature
+````
 
 ## Seeders (Mass Data)
 
