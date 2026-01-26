@@ -42,12 +42,11 @@ services:
         image: mysql:8.0
         container_name: first-d-test-db
         restart: unless-stopped
+        ports:
+            - "3306:3306"
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
             MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-            MYSQL_PASSWORD: ${DB_PASSWORD}
-            MYSQL_USER: ${DB_USERNAME}
-            MYSQL_ALLOW_EMPTY_PASSWORD: 1
         volumes:
             - dbdata:/var/lib/mysql
         networks:
