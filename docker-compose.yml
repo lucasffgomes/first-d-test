@@ -11,8 +11,6 @@ services:
         container_name: first-d-test-app
         restart: unless-stopped
         working_dir: /var/www
-        ports:
-            - "8000:8000"
         environment:
             DB_HOST: db
             DB_PORT: 3306
@@ -23,9 +21,22 @@ services:
             - ./:/var/www
         networks:
             - first-d-network
-        command: php artisan serve --host=0.0.0.0 --port=8000
         depends_on:
             - db
+
+    nginx:
+        image: nginx:alpine
+        container_name: first-d-test-nginx
+        restart: unless-stopped
+        ports:
+            - "8000:80"
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - first-d-network
+        depends_on:
+            - app
 
     db:
         image: mysql:8.0
