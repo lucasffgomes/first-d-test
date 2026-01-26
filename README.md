@@ -2,6 +2,11 @@
 
 Aplicação web para o gerenciamento de produtos, desenvolvida em Laravel e Docker, com foco em boas práticas, arquitetura limpa (DDD/CQRS) e qualidade de código.
 
+## Frontend
+
+O frontend deste projeto está separado em outro repositório. Você pode acessá-lo aqui:
+[https://github.com/lucasffgomes/first-d-test-front](https://github.com/lucasffgomes/first-d-test-front)
+
 ## Funcionalidades
 
 - **CRUD de Produtos**: Criar, listar, editar e excluir produtos.
