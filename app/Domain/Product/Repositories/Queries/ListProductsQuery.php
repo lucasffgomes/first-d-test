@@ -14,8 +14,26 @@ class ListProductsQuery
         $query = $this->model->newQuery();
 
         if (filled($data['search'] ?? null)) {
-            $query->where('name', 'like', "%{$data['search']}%")
-                  ->orWhere('description', 'like', "%{$data['search']}%");
+            $query->where(function ($q) use ($data) {
+                $q->where('name', 'like', "%{$data['search']}%")
+                    ->orWhere('description', 'like', "%{$data['search']}%");
+            });
+        }
+
+        if (filled($data['min_price'] ?? null)) {
+            $query->where('price', '>=', $data['min_price']);
+        }
+
+        if (filled($data['max_price'] ?? null)) {
+            $query->where('price', '<=', $data['max_price']);
+        }
+
+        if (filled($data['min_stock'] ?? null)) {
+            $query->where('stock', '>=', $data['min_stock']);
+        }
+
+        if (filled($data['max_stock'] ?? null)) {
+            $query->where('stock', '<=', $data['max_stock']);
         }
 
         return $query->paginate($data['per_page'] ?? 15);

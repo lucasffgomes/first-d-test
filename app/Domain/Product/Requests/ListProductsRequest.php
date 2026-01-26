@@ -17,6 +17,28 @@ class ListProductsRequest extends FormRequest
             'search' => 'nullable|string|max:255',
             'page' => 'nullable|integer|min:1',
             'per_page' => 'nullable|integer|min:1|max:100',
+            'min_price' => 'nullable|numeric|min:0',
+            'max_price' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) {
+                    if (request()->filled('min_price') && $value < request('min_price')) {
+                        $fail('O preço máximo deve ser maior ou igual ao preço mínimo.');
+                    }
+                },
+            ],
+            'min_stock' => 'nullable|integer|min:0',
+            'max_stock' => [
+                'nullable',
+                'integer',
+                'min:0',
+                function ($attribute, $value, $fail) {
+                    if (request()->filled('min_stock') && $value < request('min_stock')) {
+                        $fail('O estoque máximo deve ser maior ou igual ao estoque mínimo.');
+                    }
+                },
+            ],
         ];
     }
 
