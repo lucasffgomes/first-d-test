@@ -58,6 +58,22 @@ Aplicação web para o gerenciamento de produtos, desenvolvida em Laravel e Dock
 docker-compose exec app php artisan test
 ```
 
+## Seeders (Mass Data)
+
+O projeto inclui uma Factory e um Seeder para gerar produtos fictícios automaticamente. Isso é útil para popular o banco de dados durante o desenvolvimento.
+
+Para gerar 50 produtos de teste, execute:
+
+```bash
+docker-compose exec app php artisan db:seed --class=ProductSeeder
+```
+
+Ou, se preferir rodar todos os seeders (incluindo usuários):
+
+```bash
+docker-compose exec app php artisan db:seed
+```
+
 ## Estrutura do Projeto
 
 - **App/Domain**: Contém a lógica de negócio separada por domínios (Product, User, Auth).
